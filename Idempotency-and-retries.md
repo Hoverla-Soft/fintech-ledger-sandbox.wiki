@@ -119,5 +119,20 @@ The replay path is consistently faster and much more tightly bounded, because a 
 not a posting. The harness asserts `replayed: false` on every fresh post and `replayed: true` on
 every replay, so the numbers provably measure the path they claim to.
 
+## Honest gaps
+
+- **The key rides in the body, so infrastructure cannot see it.** Proxies and retry middleware
+  that understand the conventional `Idempotency-Key` *header* see nothing here. A header alias
+  would be purely additive and does not exist yet.
+- **`request_hash` is a persisted format with no version tag.** Change the canonicalization and
+  every stored hash mismatches at once, turning honest retries into `409`s with no marker to
+  diagnose why. Cheap to fix now, expensive later.
+- **`actorId` is excluded from the hash.** Admin B retrying admin A's exact request under the
+  same key is served A's result. Deliberate and bounded — both are already write-authorized in
+  that tenant — but real.
+- **Contention is not free.** The losing caller blocks for the winner's entire posting
+  transaction before learning replay-or-conflict. That is the latency-for-correctness trade, not
+  a defect.
+
 *Decision records: [ADR 0004](Decision-records) (idempotency) and [ADR 0006](Decision-records)
 (write endpoint contract).*

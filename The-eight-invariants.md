@@ -35,8 +35,9 @@ survive a real ledger's size. So the materialized value and the history are upda
 database transaction, and the equality is treated as a **continuously checkable invariant** rather
 than something a nightly job repairs.
 
-You can run the check yourself, across every account in the organization, from the Reconciliation
-screen. It reads the whole account set, not one page. *([ADR 0003](Decision-records))*
+You can run the check yourself, across every account in the organization, from the Reconciliation screen. It reads the whole account set, not one page.
+
+⚠️ Worth being precise about what this is: reconciliation is **assert-on-demand, not a background alarm**. Deliberate — a console polling it continuously would imply the ledger needs supervision — and the ambient seal caches its answer for 30 seconds. The practical consequence is that drift surfaces when someone asks, not the instant it happens. *([ADR 0003](Decision-records))*
 
 ## 3 · Atomicity
 

@@ -3,10 +3,7 @@
 The money is fake. The discipline is not.
 
 Every control below is either enforced in code you can open, proven by a test you can run, or
-honestly marked ⚠️. The
-[full checklist](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/docs/showcase/security.md)
-links each row to its exact enforcement point and its exact proof; this page is the readable
-summary.
+honestly marked ⚠️. Each row names its enforcement point and what proves it.
 
 To report a vulnerability, see
 [SECURITY.md](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/SECURITY.md).

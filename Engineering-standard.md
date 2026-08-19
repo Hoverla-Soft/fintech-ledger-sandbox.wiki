@@ -6,8 +6,8 @@ This repository is the reference implementation of HoverlaSoft's AI-first engine
 way of working designed for teams where humans and AI agents both write code, and where the
 expensive failure is not a bad line of code but an unrecorded decision or a silently widened scope.
 
-Everything below is in the repository, running. The full write-up with links to each mechanism is in
-[`docs/showcase/engineering-playbook.md`](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/docs/showcase/engineering-playbook.md).
+Everything below is in the repository, running. The mechanisms themselves live in
+[`.claude/`](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/tree/main/.claude) and [`CLAUDE.md`](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/CLAUDE.md).
 
 ```mermaid
 flowchart TD

@@ -2,9 +2,8 @@
 
 How the system is put together, and where each guarantee is actually enforced.
 
-The deeper, code-linked version lives in
-[`docs/showcase/architecture.md`](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/docs/showcase/architecture.md);
-this page is the map you read first.
+This page is the map. The code it describes is the deeper source of truth, and every claim
+below links to the file that implements it.
 
 ---
 

@@ -53,7 +53,6 @@ was never needed — those choices have not had to be revisited. The likeliest n
 gain/loss recognition, if anyone ever asks the bridge accounts' accumulated positions to mean
 something in a profit-and-loss statement.
 
-Unresolved questions and assumptions that are *not* decisions live separately, in
-[`docs/open-questions.md`](https://github.com/Hoverla-Soft/fintech-ledger-sandbox/blob/main/docs/open-questions.md).
-Keeping the two apart matters: an ADR says what was decided and why, and a decision that has not
+Unresolved questions and assumptions that are *not* decisions live separately, in the
+[Security](Security) page's outstanding table. Keeping the two apart matters: an ADR says what was decided and why, and a decision that has not
 actually been made does not belong in that file.
