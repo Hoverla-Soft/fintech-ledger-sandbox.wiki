@@ -25,6 +25,6 @@
 
 ---
 
-[▶ Live demo](https://fintech-ledger-sandbox.up.railway.app)
-[API reference](https://api-fintech-ledger-sandbox.up.railway.app/api-reference)
-[Repository](https://github.com/Hoverla-Soft/fintech-ledger-sandbox)
+- [▶ Live demo](https://fintech-ledger-sandbox.up.railway.app)
+- [API reference](https://api-fintech-ledger-sandbox.up.railway.app/api-reference)
+- [Repository](https://github.com/Hoverla-Soft/fintech-ledger-sandbox)
