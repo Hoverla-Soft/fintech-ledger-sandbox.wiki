@@ -8,9 +8,10 @@ correctness can be real — you can seed, break, and reset it without consequenc
 
 ### Can I use this in production?
 
-Not as-is, and the [Security](Security) page lists exactly why: the rate limiter counts in-process,
-the connection pool has no statement timeout, the operations runbook is an unfilled template, and CI
-has never actually run. None of that is hidden.
+Not as-is, and the [Security](Security) page lists exactly why: the rate limiter counts
+in-process so it cannot span replicas, a privileged database role can still disarm the
+immutability triggers, the persisted `request_hash` has no version tag, and CI is currently
+blocked from running. None of that is hidden.
 
 What you *can* use is the model. The double-entry core, the idempotency mechanism, the tenant
 isolation layering, and the write path are the parts worth copying, and each has a
