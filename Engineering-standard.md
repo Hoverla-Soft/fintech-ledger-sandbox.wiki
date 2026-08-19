@@ -111,9 +111,11 @@ node .claude/scripts/migration-integrity-guard.js --check
 **779 tests across five packages**, with the database and API suites running against real
 PostgreSQL through Testcontainers rather than mocks.
 
-> ⚠️ **CI has never executed a single run.** The workflow is correct and these are the same commands
-> that pass locally, but the GitHub account is billing-locked, so every check here has only ever
-> passed on a laptop. It is recorded as an open question rather than left for someone to notice.
+> ⚠️ **CI is not currently running.** It has run — thirteen times, seven of which executed the
+> full five-step suite and passed. Every run since **2026-08-16 21:03 UTC** dies at zero steps
+> with *"the job was not started because your account is locked due to a billing issue"*, for
+> every account including Dependabot, while both billing pages show nothing owed. A stuck flag,
+> not a debt. The workflow itself is proven good.
 
 ## What this is for
 

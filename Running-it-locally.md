@@ -124,9 +124,11 @@ node .claude/scripts/migration-integrity-guard.js --check
 That last one checks the migration journal against what is on disk — an edited or reordered
 migration fails loudly rather than diverging silently between machines.
 
-> ⚠️ **CI has never actually executed.** The workflow is correct, but the GitHub account is
-> billing-locked, so every check has only ever passed on a developer machine. This is recorded as an
-> open question rather than papered over.
+> ⚠️ **CI is not currently running.** It has run — thirteen times, seven of which executed the
+> full five-step suite and passed. Every run since **2026-08-16 21:03 UTC** dies at zero steps
+> with *"the job was not started because your account is locked due to a billing issue"*, for
+> every account including Dependabot, while both billing pages show nothing owed. A stuck flag,
+> not a debt. The workflow itself is proven good.
 
 ## Troubleshooting
 

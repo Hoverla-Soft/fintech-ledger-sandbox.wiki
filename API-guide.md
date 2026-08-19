@@ -191,9 +191,13 @@ The limiter runs *after* the role check, so a rejected viewer cannot spend the q
 }
 ```
 
-> ⚠️ There is no `Retry-After` or `RateLimit-*` **header** — the hint is body-only. And the counters
-> are in-process: they reset on restart and are not shared across replicas. Correct for a
-> single-process sandbox, and recorded as the thing to swap for anything larger.
+A `429` also carries `Retry-After`, `RateLimit-Limit`, `RateLimit-Remaining`, and
+`RateLimit-Reset`, projected from the same `data` block so the two cannot disagree. They are
+CORS-exposed, so a browser client can actually read them. Prefer the body if you need `scope` —
+no standard header says *whose* budget ran out.
+
+> ⚠️ The counters are in-process: they reset on restart and are not shared across replicas.
+> Correct for a single-process sandbox, and recorded as the thing to swap for anything larger.
 
 ## Reading collections
 

@@ -76,15 +76,25 @@ behaviour was verified empirically against the actual pino version rather than a
 
 | | |
 |---|---|
-| **Rate-limit headers and shared counters** | No `Retry-After` or `RateLimit-*` header — the hint is body-only. Counters are in-process: they reset on restart and are not shared across replicas. Correct for one process; the swap-in for several is recorded |
-| **Database pool bounds** | No `statement_timeout` and no `idle_in_transaction_session_timeout`. A blocked idempotency loser pins a pooled client while it waits |
-| **Balance overflow** | Per-amount bounds are enforced, but a per-amount bound is not a per-*balance* bound; an integer overflow would surface as an unaudited `500` |
-| **Approval queue paging** | The pending list truncates at 100 rows |
-| **Operations runbook** | Exists as a structured template with ownership, escalation, and recovery still unfilled |
-| **Docs page under CSP** | The reference UI's emitted HTML only references the allowed CDN, but what its bundle fetches once running — webfonts in particular — has not been confirmed in a browser |
-| **CI has never run** | The workflow is correct and the commands are the same ones used locally, but the GitHub account is billing-locked, so **every check has only ever passed on a laptop** |
+| **Rate-limit counters are in-process** | They reset on restart and are not shared across replicas, so two instances make the effective ceiling 120/min per organization rather than 60. Deliberate: a shared store means a new declared dependency and an operational component a single-process sandbox has no other use for. Real before any multi-replica deployment |
+| **A privileged Postgres role can disarm the immutability triggers** | `DISABLE TRIGGER` and `session_replication_role = replica` both bypass them. Nothing yet owns provisioning an application role that lacks `ALTER TABLE`. Requires database credentials, which is already a declared out-of-scope threat — but it is the one real hole in invariant 8 |
+| **`request_hash` carries no version tag** | If the canonicalization ever changes, every stored hash mismatches and honest retries become `409`s with nothing to diagnose it. Cheap to fix now, expensive after the format moves |
+| **CI is not currently running** | It has run — thirteen times, seven of which executed the full five-step suite and passed. Every run since **2026-08-16 21:03 UTC** dies at zero steps: *"the job was not started because your account is locked due to a billing issue"*, for every account including Dependabot, while both the organization and personal billing pages show nothing owed. A stuck flag rather than a debt, and only GitHub Support can clear it |
 
-That last one is the most important line on this page, and it is why it is on it.
+### Closed since this page was first written
+
+Each of these was on the list above and is now enforced in code, with the thing that closed it named:
+
+| | |
+|---|---|
+| Rate-limit response headers | A `429` carries `Retry-After` and three `RateLimit-*` headers, CORS-exposed so the cross-origin console can read them |
+| Database pool bounds | `statement_timeout` 10s, `idle_in_transaction_session_timeout` 30s, 5s connection timeout |
+| Balance overflow | A typed `BalanceLimitExceeded`, not an unaudited `500` |
+| Approval queue paging | Cursor-paginated instead of truncating at 100 rows |
+| Operations runbook | Written against the real deployment, no placeholders; rollback and backup restore labelled untested, because they are |
+| Docs page under CSP | The suspicion was right — a browser load blocked 14 webfonts from `fonts.scalar.com`, because `font-src` falls back to `default-src` and so a policy that read as complete refused every face. Fixed, scoped to that path and host alone, and re-verified in a browser |
+| No row-level security | Migration `0008` — an unprivileged role the application drops into per transaction, with an unscoped query matching no rows rather than every tenant's |
+| Maker-checker enforced client-side only | Every direct balance change now sits on a shared `directPostProcedure` rung |
 
 ---
 
@@ -104,4 +114,4 @@ authenticated one**.
   front of the process, which a single-process sandbox does not have.
 - **Real-money threats.** No PCI scope, no encryption-at-rest requirement, no payment data. The
   cross-origin cookie posture is tuned for a demo console and would need revisiting — alongside
-  every ⚠️ above — before anything resembling production.
+  the ⚠️ rows above — before anything resembling production.
