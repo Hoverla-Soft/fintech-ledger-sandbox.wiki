@@ -108,7 +108,7 @@ pnpm build
 node .claude/scripts/migration-integrity-guard.js --check
 ```
 
-**779 tests across five packages**, with the database and API suites running against real
+**783 tests across five packages**, with the database and API suites running against real
 PostgreSQL through Testcontainers rather than mocks.
 
 > ⚠️ **CI is not currently running.** It has run — thirteen times, seven of which executed the

@@ -96,7 +96,7 @@ no hint in any log. The schema normalizes it for exactly that reason.
 | `packages/db` | **Yes** | Integration against real PostgreSQL via Testcontainers |
 | `packages/api` | **Yes** | Integration — the real router against a real database |
 
-**779 tests, all green.** The database and API suites start and migrate their own PostgreSQL 18
+**783 tests, all green.** The database and API suites start and migrate their own PostgreSQL 18
 container per suite. They are not mocked, and the concurrency and immutability tests would be
 meaningless if they were: they issue genuinely simultaneous writes, and genuinely forbidden SQL
 statements, and assert what the database does.

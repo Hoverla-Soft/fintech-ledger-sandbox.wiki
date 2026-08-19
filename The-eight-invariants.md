@@ -155,7 +155,7 @@ in the audit log. See invariant 3 for why that takes two database transactions.
 
 ## What proves all this
 
-**779 tests across five packages** — domain, database, API, server, and console. The database and
+**783 tests across five packages** — domain, database, API, server, and console. The database and
 API suites are not mocked: they start a real PostgreSQL 18 through Testcontainers and drive it,
 including the concurrency races the design claims to survive and the forbidden SQL statements it
 claims to reject.
